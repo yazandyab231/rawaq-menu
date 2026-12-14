@@ -1,20 +1,20 @@
-/* Fajr menu. Everything on the page is rendered from menu.json. */
+/* Rawaq menu. Everything on the page is rendered from menu.json. */
 (function () {
   'use strict';
 
-  var LANG_KEY = 'fajr-lang';
+  var LANG_KEY = 'rawaq-lang';
 
   var UI = {
     ar: {
-      title: 'فجر | قائمة الطلبات',
+      title: 'رواق | قائمة الطلبات',
       skip: 'انتقل إلى القائمة',
-      home: 'فجر، العودة للأعلى',
+      home: 'رواق، العودة للأعلى',
       search: 'بحث',
       searchLabel: 'ابحث في القائمة',
       searchPlaceholder: 'ابحث عن مشروب أو حلى',
       searchClose: 'إغلاق البحث',
       sections: 'الأقسام',
-      picks: 'اختيارات فجر',
+      picks: 'اختيارات رواق',
       langSwitch: 'Switch to English',
       langBtn: 'EN',
       cal: 'سعرة',
@@ -43,15 +43,15 @@
       sep: '، '
     },
     en: {
-      title: 'Fajr | Menu',
+      title: 'Rawaq | Menu',
       skip: 'Skip to menu',
-      home: 'Fajr, back to top',
+      home: 'Rawaq, back to top',
       search: 'Search',
       searchLabel: 'Search the menu',
       searchPlaceholder: 'Search drinks or desserts',
       searchClose: 'Close search',
       sections: 'Sections',
-      picks: 'Fajr picks',
+      picks: 'Rawaq picks',
       langSwitch: 'التبديل إلى العربية',
       langBtn: 'ع',
       cal: 'cal',
@@ -504,7 +504,8 @@
 
   /* ---------- Boot ---------- */
 
-  fetch('menu.json')
+  // Always revalidate: GitHub Pages caches files for 10 minutes, and a price or sold-out change must show at once.
+  fetch('menu.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       state.data = data;

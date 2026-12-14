@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>فجر | قائمة الطلبات</title>
-<meta name="description" content="Fajr: a demo digital menu for a fictional specialty café in Riyadh. Sample content only.">
+<title>رواق | قائمة الطلبات</title>
+<meta name="description" content="Rawaq: a demo digital menu for a fictional specialty café in Riyadh. Sample content only.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4EDE3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C140F" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,7 @@
 <script>
   // Set language before first paint so the page never flashes the wrong direction.
   try {
-    if (localStorage.getItem('fajr-lang') === 'en') {
+    if (localStorage.getItem('rawaq-lang') === 'en') {
       document.documentElement.lang = 'en';
       document.documentElement.dir = 'ltr';
     }
@@ -30,9 +30,9 @@
 
 <header class="topbar">
   <div class="topbar__row">
-    <a class="wordmark" href="#top" aria-label="فجر" data-i18n-label="home">
-      <svg class="wordmark__sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" /><path d="M1.5 19.5h21" /></svg>
-      <span class="wordmark__text" data-i18n="cafeName">فجر</span>
+    <a class="wordmark" href="#top" aria-label="رواق، العودة للأعلى" data-i18n-label="home">
+      <svg class="wordmark__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 20v-8.5a5.5 5.5 0 0 1 11 0V20" /><path d="M4 20h16" /></svg>
+      <span class="wordmark__text" data-i18n="cafeName">رواق</span>
     </a>
     <div class="topbar__actions">
       <button class="iconbtn" id="searchToggle" type="button" aria-expanded="false" aria-controls="searchBar" aria-label="بحث" data-i18n-label="search">
@@ -55,14 +55,14 @@
   <section class="hero" id="hero" aria-labelledby="heroTitle">
     <img class="hero__img" id="heroImg" alt="" width="960" height="540" fetchpriority="high" decoding="async">
     <div class="hero__text">
-      <h1 id="heroTitle" class="hero__title" data-i18n="cafeName">فجر</h1>
+      <h1 id="heroTitle" class="hero__title" data-i18n="cafeName">رواق</h1>
       <p class="hero__tagline" id="heroTagline"></p>
       <p class="hero__hours" id="heroHours"></p>
     </div>
   </section>
 
   <section class="picks" id="picks" aria-labelledby="picksTitle">
-    <h2 class="section-title" id="picksTitle" data-i18n="picks">اختيارات فجر</h2>
+    <h2 class="section-title" id="picksTitle" data-i18n="picks">اختيارات رواق</h2>
     <div class="picks__row" id="picksRow"></div>
   </section>
 

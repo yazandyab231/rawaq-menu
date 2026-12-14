@@ -1,4 +1,4 @@
-/* Fajr menu. Mobile first. Logical properties throughout so RTL and LTR share one stylesheet. */
+/* Rawaq menu. Mobile first. Logical properties throughout so RTL and LTR share one stylesheet. */
 
 :root {
   --bg: #F4EDE3;
@@ -92,7 +92,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   font-weight: 600; font-size: 22px; letter-spacing: 0;
 }
 html[lang="en"] .wordmark { font-family: var(--font-en); font-size: 19px; letter-spacing: 0.02em; }
-.wordmark__sun { width: 22px; height: 22px; color: var(--accent); stroke-width: 2; }
+.wordmark__mark { width: 22px; height: 22px; color: var(--accent); stroke-width: 2; }
 
 .topbar__actions { display: flex; align-items: center; gap: 4px; }
 

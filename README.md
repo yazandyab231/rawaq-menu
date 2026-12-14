@@ -1,8 +1,8 @@
-# Fajr (فجر): digital menu demo
+# Rawaq (رواق): digital menu demo
 
-A mobile-first QR menu for a **fictional** specialty café in Riyadh. Portfolio demo with sample content. Fajr is not a real business.
+A mobile-first QR menu for a **fictional** specialty café in Riyadh. Portfolio demo with sample content. Rawaq is not a real business.
 
-**Live demo:** https://fajr-menu-demo.netlify.app
+**Live demo:** https://yazandyab231.github.io/rawaq-menu/
 
 Plain HTML, CSS and vanilla JS. No framework, no build step, no backend.
 
@@ -15,7 +15,7 @@ Plain HTML, CSS and vanilla JS. No framework, no build step, no backend.
 | `styles.css` | All styling (light and dark, RTL and LTR). |
 | `app.js` | Renders the menu from `menu.json`; language toggle, search, chips, expand. |
 | `images/` | The 5 photos (WebP). |
-| `netlify.toml` | Netlify settings (no build; `menu.json` is never cached stale). |
+| `.nojekyll` | Tells GitHub Pages to serve the files as-is. |
 
 ## Editing the menu
 
@@ -26,7 +26,7 @@ Change `menu.json` and redeploy. Nothing else needs touching.
 - **New / iced / hot tags:** `"tags": ["new", "iced"]`. Any of `new`, `iced`, `hot`.
 - **Allergens:** any of `milk`, `nuts`, `gluten`, `eggs`, `sesame`. Empty list shows "contains none of these".
 - **Choices** (e.g. the bean for Iced V60): add an `options` object like the one on `iced-v60`.
-- **Photo cards ("Fajr picks"):** any item with `"signature": true` and an `image` path appears in the photo row, in menu order.
+- **Photo cards ("Rawaq picks"):** any item with `"signature": true` and an `image` path appears in the photo row, in menu order.
 - **Hours:** `hours.default` applies every day; add a day key (`sun`, `mon`, `tue`, `wed`, `thu`, `fri`, `sat`) to override it. Closing after midnight works (`"close": "01:00"`). "Open now" is computed in Riyadh time (`timezone`), whatever time zone the customer's phone is set to.
 - **Footer links:** fill `maps_url`, `whatsapp` (number with country code, e.g. `9665XXXXXXXX`) and `instagram` (handle or URL). An empty value hides its button.
 
@@ -55,9 +55,11 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Deploying to Netlify
+## Deploying (GitHub Pages)
 
-Connect this repo in Netlify with no build command and the repository root as the publish directory (`netlify.toml` already says so), or drag the folder onto https://app.netlify.com/drop.
+The site is served by GitHub Pages straight from the `main` branch, repository root. There's no build step: push to `main` and the live site updates in a minute or two.
+
+GitHub Pages caches every file for 10 minutes, so `app.js` asks for `menu.json` with `cache: 'no-cache'`. Phones re-check it on every load, and a price or sold-out change shows up as soon as Pages has published it.
 
 ## Measured (local, Lighthouse 12 mobile preset)
 
@@ -65,7 +67,7 @@ Connect this repo in Netlify with no build command and the repository root as th
 |---|---|---|---|---|---|
 | Final photos (28–50 KB each) | 99 | 100 | 100 | 100 | 400 KiB |
 
-Measured against a local server, so real-world numbers on Netlify and a phone network will differ somewhat. Re-run Lighthouse after deploying.
+Measured against a local server, so real-world numbers on a phone network will differ somewhat. Re-run Lighthouse after deploying.
 
 ## Accessibility notes
 
