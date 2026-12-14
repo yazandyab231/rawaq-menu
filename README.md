@@ -2,6 +2,8 @@
 
 A mobile-first QR menu for a **fictional** specialty café in Riyadh. Portfolio demo with sample content. Fajr is not a real business.
 
+**Live demo:** https://fajr-menu-demo.netlify.app
+
 Plain HTML, CSS and vanilla JS. No framework, no build step, no backend.
 
 ## Files
