@@ -48,14 +48,14 @@ Why 50 KB and not 80: fonts + code are about 190 KB, and all 4 card photos load 
 `fetch()` needs a web server (opening `index.html` as a file won't load `menu.json`):
 
 ```bash
-cd fajr-menu
+# from the repository root
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
 ## Deploying to Netlify
 
-Drag the `fajr-menu` folder onto https://app.netlify.com/drop, or connect the repo and set **Base directory** to `fajr-menu` (no build command).
+Connect this repo in Netlify with no build command and the repository root as the publish directory (`netlify.toml` already says so), or drag the folder onto https://app.netlify.com/drop.
 
 ## Measured (local, Lighthouse 12 mobile preset)
 
