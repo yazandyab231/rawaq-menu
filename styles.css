@@ -17,7 +17,7 @@
   --pad: 20px;
   --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   --font-en: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: light;
+  color-scheme: only light;  /* opt out of browser auto-darkening (Chrome "darken websites" etc.) */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
