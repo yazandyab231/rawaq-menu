@@ -1,7 +1,7 @@
 /* Rawaq menu. Mobile first. Logical properties throughout so RTL and LTR share one stylesheet. */
 
 :root {
-  /* One cream page, one ink, one grey, one orange. Nothing else competes. */
+  /* One cream page, one ink, one grey, one palm green. Nothing else competes. */
   --bg: #FBF8F3;             /* light clean cream */
   --card: #FFFFFF;           /* chips sit on the page instead of melting into it */
   --surface: #F2EBE1;        /* tags, buttons, search field */
@@ -10,13 +10,13 @@
   --line: #E7DED2;           /* dividers */
   --chip-line: #DCCFBF;      /* resting chip outline */
   --open-bg: #F3ECE2;        /* expanded row tint (price 4.9:1 on it) */
-  --new-bg: #F6DCCA;
-  --new-text: #93400F;       /* 5.4:1 on --new-bg */
-  --ok: #3F7A4A;             /* open-now dot */
+  --new-bg: #DDEBE3;
+  --new-text: #1F5C46;       /* 6.4:1 on --new-bg */
+  --ok: var(--accent);       /* open-now dot */
   --maxw: 640px;
-  --accent: #D9622B;         /* brand fill: active chip, "new" tag */
-  --on-accent: #1C140F;      /* 4.96:1 on --accent */
-  --accent-text: #A84A18;    /* prices: 5.4:1 on --bg (#D9622B is only 3.5:1) */
+  --accent: #1F5C46;         /* palm green: active chip, logo, stars, prices */
+  --on-accent: #FFFFFF;      /* 7.8:1 on --accent */
+  --accent-text: var(--accent);  /* prices: 7.4:1 on --bg */
   --soldout: var(--muted);  /* greyed but still readable (6.2:1) */
   --radius: 14px;
   --header-h: 52px;
@@ -192,7 +192,7 @@ html[lang="en"] .hero__tagline { min-height: 56px; }
 }
 .section-title::before {
   content: ""; flex: none; width: 15px; height: 15px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23D9622B' d='M8.00 0.40 L9.38 4.67 L13.37 2.63 L11.33 6.62 L15.60 8.00 L11.33 9.38 L13.37 13.37 L9.38 11.33 L8.00 15.60 L6.62 11.33 L2.63 13.37 L4.67 9.38 L0.40 8.00 L4.67 6.62 L2.63 2.63 L6.62 4.67Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231F5C46' d='M8.00 0.40 L9.38 4.67 L13.37 2.63 L11.33 6.62 L15.60 8.00 L11.33 9.38 L13.37 13.37 L9.38 11.33 L8.00 15.60 L6.62 11.33 L2.63 13.37 L4.67 9.38 L0.40 8.00 L4.67 6.62 L2.63 2.63 L6.62 4.67Z'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 /* ---------- Picks (4 signature photos) ---------- */

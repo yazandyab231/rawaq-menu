@@ -73,14 +73,14 @@ Measured against a local server, so real-world numbers on a phone network will d
 
 ## Look
 
-- A small palette: light cream page `#FBF8F3`, white category chips, one ink `#2B1D14` (15:1) for text and the wordmark, one grey `#6A5A4E` (6.2:1), one orange. No dark mode, by choice.
+- A small palette: light cream page `#FBF8F3`, white category chips, one ink `#2B1D14` (15:1) for text and the wordmark, one grey `#6A5A4E` (6.2:1), and one palm-green accent `#1F5C46`. No dark mode, by choice.
 - No ornamental edges. The only geometric touch is the small accent star before each section title.
 - Wordmark in Gulzar (Nastaliq calligraphy) in ink. Only the letters of رواق / Rawaq are downloaded.
-- Orange is reserved for the active category and the brand mark. "New" is a pale tinted tag, "Sold out today" a solid dark tag, and the open-now dot is green.
+- Green is reserved for the active category, prices, the brand mark and the open-now dot. "New" is a pale green tag, "Sold out today" a solid dark tag, and the open-now dot is green.
 - Arched hero and photo cards, after the arcade a riwaq (رواق) is named for.
 
 ## Accessibility notes
 
-- The plan's accent `#D9622B` on the cream background is 3.5:1, below WCAG AA (4.5:1) for small text such as prices. It is kept as the brand fill (active chip, "new" tag, with dark text at 4.96:1); prices use a deeper `#A84A18` (5.4:1).
+- The plan's orange accent (`#D9622B`) was replaced by palm green `#1F5C46`: 7.4:1 on the cream for prices, white text on it at 7.8:1. Orange on beige was warm on warm and read as a generic café template; green against cream gives real contrast.
 - Items are real buttons with `aria-expanded`; one open at a time.
 - Arabic search ignores diacritics and folds أ/إ/آ → ا, ة → ه, ى → ي, so "اسبريسو" finds "إسبريسو".
