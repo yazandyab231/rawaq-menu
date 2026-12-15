@@ -59,7 +59,7 @@
     {
       "id": "matcha",
       "name_ar": "ماتشا ومشروبات بدون قهوة",
-      "name_en": "Matcha and no coffee",
+      "name_en": "Matcha & non-coffee",
       "items": [
         { "id": "matcha-latte", "name_ar": "ماتشا لاتيه", "name_en": "Matcha latte", "desc_ar": "ماتشا ياباني مخفوق مع حليب مبخر.", "desc_en": "Whisked Japanese matcha with steamed milk.", "price": 22, "calories": 150, "tags": ["hot"], "allergens": ["milk"], "signature": false, "image": null, "available": true },
         { "id": "strawberry-cloud-matcha", "name_ar": "ماتشا سحابة الفراولة", "name_en": "Strawberry cloud matcha", "desc_ar": "هريس فراولة وحليب بارد تحت رغوة ماتشا.", "desc_en": "Strawberry purée and cold milk under a matcha foam.", "price": 26, "calories": 220, "tags": ["new", "iced"], "allergens": ["milk"], "signature": true, "image": "images/strawberry-cloud-matcha.webp", "available": true },

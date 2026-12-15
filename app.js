@@ -31,6 +31,8 @@
       closesAt: 'يغلق',
       opensAt: 'يفتح',
       today: 'اليوم',
+      midnight: 'منتصف الليل',
+      cals: 'سعرات',
       hoursLabel: 'ساعات العمل',
       daily: 'يوميًا',
       friday: 'الجمعة',
@@ -53,7 +55,7 @@
       sections: 'Sections',
       picks: 'Rawaq picks',
       langSwitch: 'التبديل إلى العربية',
-      langBtn: 'ع',
+      langBtn: 'عربي',
       cal: 'cal',
       tags: { new: 'New', iced: 'Iced', hot: 'Hot' },
       soldout: 'Sold out today',
@@ -65,9 +67,11 @@
       results: function (n) { return n === 1 ? '1 result' : n + ' results'; },
       openNow: 'Open now',
       closedNow: 'Closed now',
-      closesAt: 'Closes',
-      opensAt: 'Opens',
+      closesAt: 'Closes at',
+      opensAt: 'Opens at',
       today: 'Today',
+      midnight: 'midnight',
+      cals: 'cal',
       hoursLabel: 'Opening hours',
       daily: 'Daily',
       friday: 'Friday',
@@ -141,7 +145,9 @@
   function toMins(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
 
   function fmtTime(hhmm) {
-    var m = toMins(hhmm) % 1440, h = Math.floor(m / 60), mm = m % 60;
+    var m = toMins(hhmm) % 1440;
+    if (m === 0) return t().midnight;
+    var h = Math.floor(m / 60), mm = m % 60;
     var suffix = h < 12 ? t().am : t().pm;
     var h12 = h % 12 === 0 ? 12 : h % 12;
     return h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + suffix;
@@ -182,9 +188,11 @@
       : u.closedNow + (s.before ? ' · ' + u.opensAt + ' ' + timeHTML(s.hrs.open) : '');
     // "Today" means the current business day: after midnight, that is still yesterday's opening.
     var today = s.hrs;
+    // One line only: when open, the closing time is what matters; the full week is in the footer.
+    // When closed with no opening later today, show today's range so the customer still has an answer.
+    var extra = (!s.open && !s.before && today) ? ' · ' + u.today + ' ' + fmtRange(today) : '';
     els.heroHours.innerHTML =
-      '<span class="open-state' + (s.open ? ' is-open' : '') + '"><span class="dot" aria-hidden="true"></span>' + label + '</span>' +
-      (today ? '<span>' + u.today + ': ' + fmtRange(today) + '</span>' : '');
+      '<span class="open-state' + (s.open ? ' is-open' : '') + '"><span class="dot" aria-hidden="true"></span><span>' + label + extra + '</span></span>';
 
     // Footer: the full week in two lines (default + any day that differs).
     var h = state.data.cafe.hours || {}, lines = [];
@@ -201,7 +209,9 @@
   }
 
   function calHTML(item) {
-    return '<span class="num">' + esc(item.calories) + '</span> ' + t().cal;
+    // Arabic counted nouns: 3 to 10 take the plural (5 سعرات), otherwise the singular (150 سعرة).
+    var n = Number(item.calories), unit = n >= 3 && n <= 10 ? t().cals : t().cal;
+    return '<span class="num">' + esc(item.calories) + '</span> ' + unit;
   }
 
   function tagsHTML(item) {
@@ -216,14 +226,13 @@
   function panelHTML(item) {
     var u = t();
     var allergens = (item.allergens || []).map(function (a) { return u.allergenNames[a] || a; });
-    var html = '<p class="item__full">' + esc(f(item, 'desc')) + '</p>';
+    var html = '';
     if (item.options) {
       html += '<p class="panel__row"><span class="panel__label">' + esc(f(item.options, 'label')) + ':</span> ' +
         esc((item.options['choices_' + state.lang] || item.options.choices_ar || []).join(u.sep)) + '</p>';
     }
     html += '<p class="panel__row"><span class="panel__label">' + u.allergens + ':</span> ' +
       (allergens.length ? esc(allergens.join(u.sep)) : u.noAllergens) + '</p>';
-    html += '<p class="panel__row"><span class="panel__label">' + u.calories + ':</span> ' + calHTML(item) + '</p>';
     return html;
   }
 
