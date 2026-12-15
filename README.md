@@ -67,14 +67,14 @@ GitHub Pages caches every file for 10 minutes, so `app.js` asks for `menu.json` 
 |---|---|---|---|---|---|
 | Final photos (28–50 KB each) | 99 | 100 | 100 | 100 | 400 KiB |
 | After design review (v6) | 98–99 | 100 | 100 | 100 | 357 KiB |
-| Framed border + Gulzar wordmark (v7) | 98–99 | 100 | 100 | 100 | 368 KiB |
+| No edges + Gulzar wordmark (v8) | 98 | 100 | 100 | 100 | 412 KiB |
 
 Measured against a local server, so real-world numbers on a phone network will differ somewhat. Re-run Lighthouse after deploying.
 
 ## Look
 
 - Warm sand everywhere: there is no dark mode, by choice, so the menu keeps one beige identity on every phone.
-- A framed border round the whole screen in `--ornament` (#9C7548) on a tinted band: double rule, a chain of solid eight-point stars (najma) and a rosette in each corner. The header and footer bands use the same tile and meet the frame cleanly. Content sits inside the frame, so nothing scrolls under it. All inline SVG in `styles.css` (about 3 KB) and hidden from screen readers.
+- No ornamental edges: a clean sand page. The only geometric touch is the small accent star before each section title.
 - Wordmark in Gulzar (Nastaliq calligraphy), deep gold #7E5A2C (5.3:1). Only the letters of رواق / Rawaq are downloaded.
 - Orange is reserved for the active category and the brand mark. "New" is a pale tinted tag, "Sold out today" a solid dark tag, and the open-now dot is green.
 - Arched hero and photo cards, after the arcade a riwaq (رواق) is named for.
