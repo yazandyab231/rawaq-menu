@@ -163,10 +163,11 @@ main, .footer { max-width: 760px; margin-inline: auto; }
 
 .hero { padding: 22px var(--pad) 8px; }
 .hero__img {
-  width: 100%; height: 35vh; min-height: 200px; max-height: 340px;
-  object-fit: cover;
-  border-radius: 50% 50% var(--radius) var(--radius) / 38% 38% var(--radius) var(--radius);
-  outline: 1px solid var(--ornament); outline-offset: 5px;
+  /* A short band, not a poster: the menu should start within the first screen and a half. */
+  width: 100%; height: 24vh; min-height: 170px; max-height: 210px;
+  object-fit: cover; object-position: 50% 62%;
+  border-radius: 50% 50% var(--radius) var(--radius) / 44px 44px var(--radius) var(--radius);
+  outline: 1px solid var(--ornament); outline-offset: 4px;
   background: var(--surface);
 }
 .hero__text { padding-block-start: 18px; }
@@ -202,18 +203,19 @@ main, .footer { max-width: 760px; margin-inline: auto; }
 .picks__row::-webkit-scrollbar { display: none; }
 
 .pick {
-  flex: none; width: 64%; max-width: 250px;
+  flex: none; width: 40%; max-width: 168px;
   scroll-snap-align: start;
   background: none; border: 0; padding: 0; text-align: start; cursor: pointer;
 }
 .pick__img {
-  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
-  border-radius: 50% 50% var(--radius) var(--radius) / 50% 50% var(--radius) var(--radius);
+  /* height: auto, or the img's height attribute overrides the square and stretches it. */
+  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 50% 50% var(--radius) var(--radius) / 34% 34% var(--radius) var(--radius);
   outline: 1px solid var(--ornament); outline-offset: 4px;
   background: var(--surface);
 }
-.picks__row { padding-block-start: 18px; }
-.pick__name { display: block; margin-block-start: 10px; font-weight: 600; line-height: 1.35; }
+.picks__row { padding-block-start: 16px; gap: 16px; }
+.pick__name { display: block; margin-block-start: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
 .pick__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-block-start: 2px; font-size: 14px; }
 .pick__price { color: var(--accent-text); font-weight: 600; }
 .pick__cal { color: var(--muted); font-size: 13px; }
@@ -301,9 +303,9 @@ body.searching .picks { display: none; }
 
 @media (min-width: 600px) {
   :root { --pad: 28px; }
-  .hero__img { max-height: 380px; }
+  .hero__img { height: 30vh; max-height: 300px; border-top-left-radius: 50% 64px; border-top-right-radius: 50% 64px; }
   .hero__title { font-size: 34px; }
-  .pick { width: 220px; }
+  .pick { width: 190px; max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
