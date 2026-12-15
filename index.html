@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رواق | قائمة الطلبات</title>
 <meta name="description" content="Rawaq: a demo digital menu for a fictional specialty café in Riyadh. Sample content only.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4EDE3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C140F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4EDE3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="menu.json" as="fetch" type="application/json" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,6 +48,7 @@
     </button>
   </div>
   <nav class="chips" id="chips" aria-label="الأقسام" data-i18n-label="sections"></nav>
+  <span class="band" aria-hidden="true"></span>
 </header>
 
 <main id="top">
@@ -73,6 +73,7 @@
 </main>
 
 <footer class="footer" id="footer" hidden>
+  <span class="band band--footer" aria-hidden="true"></span>
   <p class="footer__hours" id="footerHours"></p>
   <div class="footer__links" id="footerLinks"></div>
   <p class="footer__demo" data-i18n="demo">قائمة تجريبية، محتوى للعرض فقط</p>

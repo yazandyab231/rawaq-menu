@@ -69,8 +69,13 @@ GitHub Pages caches every file for 10 minutes, so `app.js` asks for `menu.json` 
 
 Measured against a local server, so real-world numbers on a phone network will differ somewhat. Re-run Lighthouse after deploying.
 
+## Look
+
+- Warm sand everywhere: there is no dark mode, by choice, so the menu keeps one beige identity on every phone.
+- Thin Arabic geometric ornament in `--ornament` (#B8946A): an eight-point-star (najma) band under the header and above the footer, a fine star border down both screen edges, and a solid accent star before each section title. All are inline SVG in `styles.css`, under 1.2 KB in total, and hidden from screen readers.
+- Arched hero and photo cards, after the arcade a riwaq (رواق) is named for.
+
 ## Accessibility notes
 
-- The plan's accent `#D9622B` on the sand background is 3.15:1, below WCAG AA (4.5:1) for small text such as prices. It is kept as the brand fill (active chip, "new" tag, with dark text at 4.96:1); prices use a deeper `#A84A18` (4.94:1) in light mode. Dark mode uses `#D9622B` for prices directly (4.96:1).
-- Items are real buttons with `aria-expanded`; one open at a time.
+- The plan's accent `#D9622B` on the sand background is 3.15:1, below WCAG AA (4.5:1) for small text such as prices. It is kept as the brand fill (active chip, "new" tag, with dark text at 4.96:1); prices use a deeper `#A84A18` (4.94:1) in light mode. - Items are real buttons with `aria-expanded`; one open at a time.
 - Arabic search ignores diacritics and folds أ/إ/آ → ا, ة → ه, ى → ي, so "اسبريسو" finds "إسبريسو".
