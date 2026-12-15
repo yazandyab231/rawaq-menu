@@ -1,23 +1,23 @@
 /* Rawaq menu. Mobile first. Logical properties throughout so RTL and LTR share one stylesheet. */
 
 :root {
-  --bg: #F4EDE3;
-  --surface: #EDE3D6;
-  --text: #3A2A1F;          /* warm dark brown, 11:1 on --bg */
-  --muted: #6E5A4B;          /* 5.6:1 on --bg */
-  --line: #DFD2C2;
-  --ornament: #9C7548;      /* thin geometric lines: 3.6:1 on --bg, visible but quiet */
-  --chip-line: #C4A887;     /* resting chip outline */
-  --open-bg: #EFE5D8;        /* expanded row tint */
+  /* One cream page, one ink, one grey, one orange. Nothing else competes. */
+  --bg: #FBF8F3;             /* light clean cream */
+  --card: #FFFFFF;           /* chips sit on the page instead of melting into it */
+  --surface: #F2EBE1;        /* tags, buttons, search field */
+  --text: #2B1D14;           /* ink: 15:1 on --bg; also the wordmark */
+  --muted: #6A5A4E;          /* 6.2:1 on --bg, 5.6:1 on --surface */
+  --line: #E7DED2;           /* dividers */
+  --chip-line: #DCCFBF;      /* resting chip outline */
+  --open-bg: #F3ECE2;        /* expanded row tint (price 4.9:1 on it) */
   --new-bg: #F6DCCA;
   --new-text: #93400F;       /* 5.4:1 on --new-bg */
-  --ok: #3F7A4A;
-  --gold: #7E5A2C;           /* wordmark */             /* open-now dot */
+  --ok: #3F7A4A;             /* open-now dot */
   --maxw: 640px;
   --accent: #D9622B;         /* brand fill: active chip, "new" tag */
   --on-accent: #1C140F;      /* 4.96:1 on --accent */
-  --accent-text: #A84A18;    /* prices in light mode: 4.94:1 on --bg (#D9622B is only 3.15:1) */
-  --soldout: var(--muted);  /* greyed but still readable (5.6:1) */
+  --accent-text: #A84A18;    /* prices: 5.4:1 on --bg (#D9622B is only 3.5:1) */
+  --soldout: var(--muted);  /* greyed but still readable (6.2:1) */
   --radius: 14px;
   --header-h: 52px;
   --chips-h: 52px;
@@ -76,7 +76,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 /* Soft fade under the sticky header so rows dissolve instead of being sliced against it. */
 .topbar::after {
   content: ""; position: absolute; inset-inline: 0; top: 100%; height: 14px;
-  background: linear-gradient(var(--bg), rgba(244, 237, 227, 0));
+  background: linear-gradient(var(--bg), rgba(251, 248, 243, 0));
   pointer-events: none;
 }
 
@@ -93,8 +93,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   font-family: "Gulzar", var(--font-ar);
   font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 0;
 }
-/* Nastaliq in deep gold: the café's name as an inscription. 5.2:1 on the sand. */
-.wordmark__text { color: var(--gold); padding-block-end: 6px; }
+/* Nastaliq in ink, like a pen inscription. */
+.wordmark__text { color: var(--text); padding-block-end: 6px; }
 html[lang="en"] .wordmark { font-family: "Gulzar", var(--font-en); font-size: 26px; }
 html[lang="en"] .wordmark__text { padding-block-end: 0; }
 .wordmark__mark { width: 22px; height: 22px; color: var(--accent); stroke-width: 2; }
@@ -147,7 +147,7 @@ html[lang="en"] .wordmark__text { padding-block-end: 0; }
   display: inline-flex; align-items: center;
   font-size: 14px; font-weight: 400; white-space: nowrap;
   color: var(--text); text-decoration: none;
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--chip-line);
   border-radius: var(--radius);
   transition: background-color .2s, color .2s, border-color .2s;
@@ -170,7 +170,6 @@ main, .footer { max-width: var(--maxw); margin-inline: auto; }
   width: 100%; height: 24vh; min-height: 170px; max-height: 210px;
   object-fit: cover; object-position: 50% 62%;
   border-radius: 50% 50% var(--radius) var(--radius) / 44px 44px var(--radius) var(--radius);
-  outline: 1px solid var(--ornament); outline-offset: 4px;
   background: var(--surface);
 }
 .hero__text { padding-block-start: 20px; }
@@ -218,7 +217,6 @@ html[lang="en"] .hero__tagline { min-height: 56px; }
   /* height: auto, or the img's height attribute overrides the square and stretches it. */
   width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
   border-radius: 50% 50% var(--radius) var(--radius) / 34% 34% var(--radius) var(--radius);
-  outline: 1px solid var(--ornament); outline-offset: 4px;
   background: var(--surface);
 }
 .picks__row { padding-block-start: 16px; gap: 16px; align-items: stretch; }
@@ -258,6 +256,8 @@ html[lang="en"] .hero__tagline { min-height: 56px; }
   border-radius: 999px;
   color: var(--muted); background: var(--surface);
 }
+/* Inside the tinted open row, plain tags turn white so they don't vanish into it. */
+.item.is-open .tag:not(.tag--new):not(.tag--soldout) { background: var(--card); }
 .tag--new { background: var(--new-bg); color: var(--new-text); font-weight: 600; }
 .tag--soldout { background: var(--text); color: var(--bg); font-weight: 600; }
 
