@@ -11,7 +11,8 @@
   --open-bg: #EFE5D8;        /* expanded row tint */
   --new-bg: #F6DCCA;
   --new-text: #93400F;       /* 5.4:1 on --new-bg */
-  --ok: #3F7A4A;             /* open-now dot */
+  --ok: #3F7A4A;
+  --gold: #7E5A2C;           /* wordmark */             /* open-now dot */
   --maxw: 640px;
   --accent: #D9622B;         /* brand fill: active chip, "new" tag */
   --on-accent: #1C140F;      /* 4.96:1 on --accent */
@@ -20,7 +21,8 @@
   --radius: 14px;
   --header-h: 52px;
   --chips-h: 52px;
-  --pad: 24px;            /* keeps text clear of the side frames (frame stars end at 13px) */
+  --pad: 16px;            /* inside the 14px frame, so text sits 30px from the screen edge */
+  --frame: 14px;
   --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   --font-en: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: only light;  /* opt out of browser auto-darkening (Chrome "darken websites" etc.) */
@@ -31,7 +33,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--chips-h) + 14px + 14px);  /* + ornament band + fade */
+  scroll-padding-top: calc(var(--frame) + var(--header-h) + var(--chips-h) + var(--frame) + 14px);  /* frame + header + chips + band + fade */
 }
 
 body {
@@ -42,6 +44,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  padding: var(--frame);  /* everything lives inside the frame */
 }
 html[lang="en"] body { font-family: var(--font-en); }
 
@@ -68,7 +71,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 /* ---------- Header + chips (one sticky block) ---------- */
 
 .topbar {
-  position: sticky; top: 0; z-index: 20;
+  position: sticky; top: var(--frame); z-index: 20;
   background: var(--bg);
 }
 /* Soft fade under the sticky header so rows dissolve instead of being sliced against the band. */
@@ -78,23 +81,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   pointer-events: none;
 }
 
-/* ---------- Arabic geometric ornament (thin khatam band) ---------- */
+/* ---------- Arabic geometric ornament: one framed border ---------- */
 
+/* A 14px border round the whole screen: tinted band, double rule, a chain of solid
+   eight-point stars and a rosette in each corner. Content sits inside it (body padding),
+   so nothing scrolls under the frame. Inline SVG, about 2.6 KB. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  border: var(--frame) solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cpath fill='%23E9DCCA' fill-rule='evenodd' d='M0 0H104V104H0Z M28 28V76H76V28Z'/%3E%3Cg fill='none' stroke='%239C7548' stroke-width='2'%3E%3Crect x='1.5' y='1.5' width='101.0' height='101.0'/%3E%3Crect x='26.5' y='26.5' width='51.0' height='51.0'/%3E%3Cpath d='M26.5 1.5V28 M26.5 76V102.5'/%3E%3Cpath d='M77.5 1.5V28 M77.5 76V102.5'/%3E%3Cpath d='M1.5 26.5H28 M76 26.5H102.5'/%3E%3Cpath d='M1.5 77.5H28 M76 77.5H102.5'/%3E%3Cpath d='M28 14.0H76 M28 90.0H76 M14.0 28V76 M90.0 28V76'/%3E%3C/g%3E%3Cpath fill='%239C7548' d='M52.00 4.50 L50.32 9.93 L45.28 7.28 L47.93 12.32 L42.50 14.00 L47.93 15.68 L45.28 20.72 L50.32 18.07 L52.00 23.50 L53.68 18.07 L58.72 20.72 L56.07 15.68 L61.50 14.00 L56.07 12.32 L58.72 7.28 L53.68 9.93Z M52.00 80.50 L50.32 85.93 L45.28 83.28 L47.93 88.32 L42.50 90.00 L47.93 91.68 L45.28 96.72 L50.32 94.07 L52.00 99.50 L53.68 94.07 L58.72 96.72 L56.07 91.68 L61.50 90.00 L56.07 88.32 L58.72 83.28 L53.68 85.93Z M14.00 42.50 L12.32 47.93 L7.28 45.28 L9.93 50.32 L4.50 52.00 L9.93 53.68 L7.28 58.72 L12.32 56.07 L14.00 61.50 L15.68 56.07 L20.72 58.72 L18.07 53.68 L23.50 52.00 L18.07 50.32 L20.72 45.28 L15.68 47.93Z M90.00 42.50 L88.32 47.93 L83.28 45.28 L85.93 50.32 L80.50 52.00 L85.93 53.68 L83.28 58.72 L88.32 56.07 L90.00 61.50 L91.68 56.07 L96.72 58.72 L94.07 53.68 L99.50 52.00 L94.07 50.32 L96.72 45.28 L91.68 47.93Z M14.00 5.00 L12.39 10.12 L7.64 7.64 L10.12 12.39 L5.00 14.00 L10.12 15.61 L7.64 20.36 L12.39 17.88 L14.00 23.00 L15.61 17.88 L20.36 20.36 L17.88 15.61 L23.00 14.00 L17.88 12.39 L20.36 7.64 L15.61 10.12Z M90.00 5.00 L88.39 10.12 L83.64 7.64 L86.12 12.39 L81.00 14.00 L86.12 15.61 L83.64 20.36 L88.39 17.88 L90.00 23.00 L91.61 17.88 L96.36 20.36 L93.88 15.61 L99.00 14.00 L93.88 12.39 L96.36 7.64 L91.61 10.12Z M14.00 81.00 L12.39 86.12 L7.64 83.64 L10.12 88.39 L5.00 90.00 L10.12 91.61 L7.64 96.36 L12.39 93.88 L14.00 99.00 L15.61 93.88 L20.36 96.36 L17.88 91.61 L23.00 90.00 L17.88 88.39 L20.36 83.64 L15.61 86.12Z M90.00 81.00 L88.39 86.12 L83.64 83.64 L86.12 88.39 L81.00 90.00 L86.12 91.61 L83.64 96.36 L88.39 93.88 L90.00 99.00 L91.61 93.88 L96.36 96.36 L93.88 91.61 L99.00 90.00 L93.88 88.39 L96.36 83.64 L91.61 86.12Z'/%3E%3Cg fill='%23E9DCCA'%3E%3Ccircle cx='52.0' cy='14.0' r='2'/%3E%3Ccircle cx='52.0' cy='90.0' r='2'/%3E%3Ccircle cx='14.0' cy='52.0' r='2'/%3E%3Ccircle cx='90.0' cy='52.0' r='2'/%3E%3Ccircle cx='14.0' cy='14.0' r='2'/%3E%3Ccircle cx='90.0' cy='14.0' r='2'/%3E%3Ccircle cx='14.0' cy='90.0' r='2'/%3E%3Ccircle cx='90.0' cy='90.0' r='2'/%3E%3C/g%3E%3C/svg%3E") 28 round;
+}
+
+/* Header and footer bands use the same tile as the frame edge, and meet the frame's inner rule. */
 .band {
-  display: block; height: 14px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' fill='none' stroke='%239C7548' stroke-width='1'%3E%3Cpath d='M0 .6h36M0 13.4h36M0 7h12.6M23.4 7H36'/%3E%3Cpath d='M18.00 1.60 L18.99 4.60 L21.82 3.18 L20.40 6.01 L23.40 7.00 L20.40 7.99 L21.82 10.82 L18.99 9.40 L18.00 12.40 L17.01 9.40 L14.18 10.82 L15.60 7.99 L12.60 7.00 L15.60 6.01 L14.18 3.18 L17.01 4.60Z'/%3E%3C/svg%3E") repeat-x center / 36px 14px;
+  display: block; height: var(--frame);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Crect width='48' height='28' fill='%23E9DCCA'/%3E%3Cpath fill='none' stroke='%239C7548' stroke-width='2' d='M0 1.5H48 M0 26.5H48 M0 14.0H48'/%3E%3Cpath fill='%239C7548' d='M24.00 4.50 L22.32 9.93 L17.28 7.28 L19.93 12.32 L14.50 14.00 L19.93 15.68 L17.28 20.72 L22.32 18.07 L24.00 23.50 L25.68 18.07 L30.72 20.72 L28.07 15.68 L33.50 14.00 L28.07 12.32 L30.72 7.28 L25.68 9.93Z'/%3E%3Ccircle cx='24.0' cy='14.0' r='2' fill='%23E9DCCA'/%3E%3C/svg%3E") repeat-x 0 0 / 24px var(--frame);
+  background-repeat: round no-repeat;
 }
-/* The header band ends exactly on the two side frame lines (8px in), so the frame reads as one joined border. */
-.topbar > .band { margin-inline: 8px; }
-
-/* Thin vertical frame down both edges of the screen. */
-body::before, body::after {
-  content: ""; position: fixed; top: 0; bottom: 0; z-index: 30; width: 12px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='112' fill='none' stroke='%239C7548' stroke-width='1'%3E%3Cpath d='M6 0v23M6 33v79'/%3E%3Cpath d='M6.00 23.40 L6.84 25.97 L9.25 24.75 L8.03 27.16 L10.60 28.00 L8.03 28.84 L9.25 31.25 L6.84 30.03 L6.00 32.60 L5.16 30.03 L2.75 31.25 L3.97 28.84 L1.40 28.00 L3.97 27.16 L2.75 24.75 L5.16 25.97Z'/%3E%3C/svg%3E") repeat-y center / 12px 112px;
-  pointer-events: none;
-}
-body::before { left: 2px; }
-body::after { right: 2px; }
 
 .topbar__row {
   height: var(--header-h);
@@ -106,10 +109,13 @@ body::after { right: 2px; }
 .wordmark {
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--text); text-decoration: none;
-  font-family: var(--font-ar);
-  font-weight: 600; font-size: 22px; letter-spacing: 0;
+  font-family: "Gulzar", var(--font-ar);
+  font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 0;
 }
-html[lang="en"] .wordmark { font-family: var(--font-en); font-size: 19px; letter-spacing: 0.02em; }
+/* Nastaliq in deep gold: the café's name as an inscription. 5.2:1 on the sand. */
+.wordmark__text { color: var(--gold); padding-block-end: 6px; }
+html[lang="en"] .wordmark { font-family: "Gulzar", var(--font-en); font-size: 26px; }
+html[lang="en"] .wordmark__text { padding-block-end: 0; }
 .wordmark__mark { width: 22px; height: 22px; color: var(--accent); stroke-width: 2; }
 
 .topbar__actions { display: flex; align-items: center; gap: 4px; }
@@ -157,8 +163,8 @@ html[lang="en"] .wordmark { font-family: var(--font-en); font-size: 19px; letter
 /* Horizontal scrollers fade out before the side frames instead of sliding under them.
    The fade also hints that there is more to scroll. */
 .chips, .picks__row {
-  -webkit-mask-image: linear-gradient(to right, transparent 8px, #000 18px, #000 calc(100% - 18px), transparent calc(100% - 8px));
-          mask-image: linear-gradient(to right, transparent 8px, #000 18px, #000 calc(100% - 18px), transparent calc(100% - 8px));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
 }
 
 .chip {
@@ -228,7 +234,7 @@ html[lang="en"] .hero__tagline { min-height: 56px; }
 .picks__row::-webkit-scrollbar { display: none; }
 
 .pick {
-  flex: none; width: 40%; max-width: 168px;
+  flex: none; width: 46%; max-width: 168px;  /* ~2.2 cards visible; Arabic names fit on one line */
   scroll-snap-align: start;
   background: none; border: 0; padding: 0; text-align: start; cursor: pointer;
   display: flex; flex-direction: column;
@@ -319,7 +325,7 @@ body.searching .picks { display: none; }
   padding: 0 var(--pad) calc(36px + env(safe-area-inset-bottom));
   font-size: 14px; color: var(--muted);
 }
-.footer .band { margin-block-end: 26px; margin-inline: calc(50% - 50vw + 8px); }
+.footer .band { margin-block-end: 26px; margin-inline: calc(50% - 50vw + var(--frame)); }
 .footer__hours { margin: 0 0 16px; }
 .footer__hours strong { color: var(--text); font-weight: 600; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -335,7 +341,7 @@ body.searching .picks { display: none; }
 /* ---------- Larger screens ---------- */
 
 @media (min-width: 600px) {
-  :root { --pad: 32px; }
+  :root { --pad: 28px; }
   .hero__img { height: 30vh; max-height: 300px; border-top-left-radius: 50% 64px; border-top-right-radius: 50% 64px; }
   .hero__title { font-size: 34px; }
   html[lang="en"] .hero__tagline { min-height: 28px; }
